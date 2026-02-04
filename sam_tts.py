@@ -35,39 +35,38 @@ class SamTTS:
     Text-to-speech engine configured to use Microsoft Sam or similar male voices.
     """
     
-    def __init__(self, rate: int = 200, volume: float = 1.0):
+    def __init__(self, rate: int = 120, volume: float = 1.0):
         """
         Initialize the TTS engine.
         
         Args:
-            rate: Speech rate (words per minute). Default is 200 (Microsoft Sam default).
+            rate: Speech rate (words per minute). Default is 120 (slow, wistful tone).
             volume: Volume level (0.0 to 1.0). Default is 1.0.
         """
         self.engine = pyttsx3.init()
         self.engine.setProperty('rate', rate)
         self.engine.setProperty('volume', volume)
         
-        # Try to set Microsoft Sam or similar voice
+        # Try to set a higher-pitched voice
         self._set_sam_voice()
     
     def _set_sam_voice(self):
         """
-        Attempt to set the voice to Microsoft Sam or a similar male voice.
+        Attempt to set the voice to a higher-pitched voice for wistful, sleepy tone.
         """
         voices = self.engine.getProperty('voices')
         
         # Priority order for voice selection
-        # 1. Microsoft Sam (exact match)
-        # 2. Microsoft David (Windows 7+)
-        # 3. SAPI5 male voices
-        # 4. Any male voice
-        # 5. First available voice
+        # 1. Higher-pitched child-like voices (Zira, Jenny, etc.)
+        # 2. Female voices with higher pitch
+        # 3. Any higher-pitched voice
+        # 4. First available voice
         
         sam_keywords = [
-            'sam',           # Microsoft Sam
-            'david',         # Microsoft David (successor to Sam)
-            'mark',          # Microsoft Mark
-            'male',          # Generic male voices
+            'zira',          # Higher-pitched female voice
+            'jenny',         # Another high-pitched option
+            'aria',          # High-pitched voice
+            'female',        # Female voices (typically higher pitch)
         ]
         
         best_voice = None
@@ -190,19 +189,19 @@ def _get_default_engine() -> SamTTS:
     return _default_engine
 
 
-def speak(text: str, rate: int = 200, volume: float = 1.0, save_to_file: Optional[str] = None):
+def speak(text: str, rate: int = 120, volume: float = 1.0, save_to_file: Optional[str] = None):
     """
-    Quick function to speak text using Microsoft Sam-like voice.
+    Quick function to speak text using a wistful, higher-pitched voice.
     
     Args:
         text: The text to speak.
-        rate: Speech rate (words per minute). Default is 200.
+        rate: Speech rate (words per minute). Default is 120 (slow, wistful).
         volume: Volume level (0.0 to 1.0). Default is 1.0.
         save_to_file: Optional filename to save audio instead of playing.
     
     Example:
         >>> import sam_tts
-        >>> sam_tts.speak("Hello, I am Microsoft Sam")
+        >>> sam_tts.speak("Hello, I am a wistful child")
         >>> sam_tts.speak("Slower speech", rate=150)
         >>> sam_tts.speak("Save to file", save_to_file="output.wav")
     """

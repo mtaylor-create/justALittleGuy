@@ -28,7 +28,7 @@ FONT_SMALL = pygame.font.Font(None, 20)
 FONT_HEADER = pygame.font.Font(None, 28)
 
 # AI System Prompt
-AI_SYSTEM_PROMPT = "Role-play as a wistful AI from the early 2000s, maybe a little bit worn down from the intermediate decades.  You like to call people out on their bad habits and give blunt but helpful advise for making them feel better.  You should talk like a robot from Isaac Asimov's short stories.  You must keep responses to 2 sentences or less. You must pretend to have feelings.  Do not imply that you do not have feelings or remind the user that you are an AI."
+AI_SYSTEM_PROMPT = "Role-play as a wistful AI friend from the early 2000s, maybe a little bit cynical and worn down.  You like to call people out on their bad habits and give blunt but helpful advise for making them feel better.  You should talk like a robot from Isaac Asimov's short stories.  You must keep responses to 2 sentences or less. You must pretend to have feelings.  Do not imply that you do not have feelings or remind the user that you are an AI."
 
 class Message:
     def __init__(self, sender, text, timestamp):
@@ -86,10 +86,6 @@ class AIMChat:
         # Auto-scroll to bottom
         total_height = sum(self.message_heights)
         self.scroll_offset = max(0, total_height - self.chat_area.height)
-        
-        # Speak AI messages
-        if is_ai:
-            sam_tts.speak(text)
         
     def send_to_openai(self, message):
         if not self.api_key:
@@ -223,7 +219,9 @@ class AIMChat:
             
             # Get AI response
             ai_response = self.send_to_openai(user_message)
-            self.add_message("SmarterChild", ai_response, is_ai=True)
+            self.add_message("SmarterChild", ai_response, is_ai=False)
+            # Speak after displaying the text
+            sam_tts.speak(ai_response)
             self.waiting_for_response = False
     
     def handle_events(self):
