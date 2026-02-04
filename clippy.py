@@ -5,6 +5,7 @@ from datetime import datetime
 import requests
 import json
 import textwrap
+import sam_tts
 
 # Initialize Pygame
 pygame.init()
@@ -85,6 +86,10 @@ class AIMChat:
         # Auto-scroll to bottom
         total_height = sum(self.message_heights)
         self.scroll_offset = max(0, total_height - self.chat_area.height)
+        
+        # Speak AI messages
+        if is_ai:
+            sam_tts.speak(text)
         
     def send_to_openai(self, message):
         if not self.api_key:
